@@ -52,6 +52,8 @@
  * - "verbosity_level": verbosity level, printed on the console.
  */
 
+
+#include <type_traits>
 #include "packingsolver/rectangleguillotine/instance_builder.hpp"
 #include "packingsolver/rectangleguillotine/optimize.hpp"
 #include "packingsolver/rectangle/instance_builder.hpp"
@@ -109,9 +111,40 @@ OptimizeParameters read_parameters(const std::string& parameters_json)
     }
     if (json.contains("time_limit"))
         parameters.timer.set_time_limit(json["time_limit"].get<double>());
-    if (json.contains("verbosity_level"))
-        parameters.verbosity_level = json["verbosity_level"].get<int>();
-    return parameters;
+  if (json.contains("verbosity_level"))
+    parameters.verbosity_level = json["verbosity_level"].get<int>();
+
+// GQMS: configurable guillotine optimization profiles.
+if constexpr (std::is_same_v<
+        OptimizeParameters,
+        packingsolver::rectangleguillotine::OptimizeParameters>) {
+
+    if (json.contains("algorithm_profile")) {
+        const auto profile =
+            json["algorithm_profile"].get<std::string>();
+
+        if (profile == "auto") {
+            // Preserve original automatic algorithm selection.
+        } else if (profile == "svc") {
+            parameters.use_sequential_value_correction = true;
+        } else if (profile == "cg") {
+            parameters.use_column_generation = true;
+        } else if (profile == "ds") {
+            parameters.use_dichotomic_search = true;
+        } else if (profile == "svc-cg") {
+            parameters.use_sequential_value_correction = true;
+            parameters.use_column_generation = true;
+        } else if (profile == "svc-ds") {
+            parameters.use_sequential_value_correction = true;
+            parameters.use_dichotomic_search = true;
+        } else {
+            throw std::invalid_argument(
+                "Unknown GQMS algorithm profile: " + profile);
+        }
+    }
+}
+
+return parameters;
 }
 
 template <typename Output>
