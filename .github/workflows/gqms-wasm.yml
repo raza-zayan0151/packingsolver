@@ -5,6 +5,7 @@ on:
   push:
     branches:
       - gqms-engine-v1
+      - gqms-engine-v2-debug
     paths:
       - "wasm/**"
       - "src/**"
@@ -71,7 +72,7 @@ jobs:
       - name: Upload GQMS engine
         uses: actions/upload-artifact@v4
         with:
-          name: gqms-engine-v1
+          name: ${{ github.ref_name }}
           path: gqms-engine/
           retention-days: 30
           if-no-files-found: error

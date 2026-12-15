@@ -19,6 +19,9 @@ target_link_options(PackingSolver_wasm PRIVATE
     -sENVIRONMENT=web,worker,node
     -sALLOW_MEMORY_GROWTH=1
     -sMAXIMUM_MEMORY=4GB
+    -sASSERTIONS=2
+    -sSTACK_OVERFLOW_CHECK=2
+    -g2
     # The workers of the threads are started when the module is loaded:
     # 'solve' blocks the calling thread, which then can't start new ones. If
     # the algorithms need more threads than the pool has, the thread creation
