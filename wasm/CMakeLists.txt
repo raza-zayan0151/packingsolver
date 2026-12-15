@@ -20,7 +20,7 @@ target_link_options(PackingSolver_wasm PRIVATE
     -sALLOW_MEMORY_GROWTH=1
     -sMAXIMUM_MEMORY=4GB
     -sASSERTIONS=2
-    -sINCOMING_MODULE_JS_API=mainScriptUrlOrBlob,locateFile,print,printErr,onAbort,wasmBinary
+    -sINCOMING_MODULE_JS_API=ENVIRONMENT,arguments,canvas,dynamicLibraries,elementPointerLock,instantiateWasm,locateFile,monitorRunDependencies,noExitRuntime,noInitialRun,onAbort,onExit,onRuntimeInitialized,postRun,preInit,preRun,print,printErr,setStatus,statusMessage,stderr,stdin,stdout,thisProgram,wasm,websocket,mainScriptUrlOrBlob,wasmBinary
     -sSTACK_OVERFLOW_CHECK=2
     -g2
     # The workers of the threads are started when the module is loaded:
