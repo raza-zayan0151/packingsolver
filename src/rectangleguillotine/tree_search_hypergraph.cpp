@@ -1089,6 +1089,8 @@ bool compute_dp(
 {
     const Hypergraph& hypergraph = data.hypergraph;
     StateId number_of_states = hypergraph.number_of_states();
+    if (data.work.exceeded() || timer.needs_to_end())
+        return false;
     data.dp.assign(number_of_states, 0);
     Counter number_of_operations = 0;
     for (StateId state_id = 0; state_id < number_of_states; ++state_id) {
@@ -1130,6 +1132,8 @@ bool compute_rdp(
 {
     const Hypergraph& hypergraph = data.hypergraph;
     StateId number_of_states = hypergraph.number_of_states();
+    if (data.work.exceeded() || timer.needs_to_end())
+        return false;
     data.rdp.assign(number_of_states, -std::numeric_limits<Profit>::infinity());
     data.rdp[hypergraph.goal()] = 0;
     Counter number_of_operations = 0;

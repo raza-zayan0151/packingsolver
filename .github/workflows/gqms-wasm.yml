@@ -6,6 +6,7 @@ on:
     branches:
       - gqms-engine-v1
       - gqms-engine-v2-debug
+      - gqms-engine-v3
     paths:
       - "wasm/**"
       - "src/**"

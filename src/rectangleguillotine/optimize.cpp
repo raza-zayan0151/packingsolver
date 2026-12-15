@@ -363,6 +363,15 @@ void optimize_tree_search_hypergraph_infinite_copies(
         tsh_ic_parameters.maximum_array_size
             = parameters.not_anytime_tree_search_hypergraph_infinite_copies_maximum_array_size;
     }
+#ifdef __EMSCRIPTEN__
+    if (parameters.optimization_mode != OptimizationMode::Exact) {
+        const Counter wasm_limit = 1 << 19;
+        if (tsh_ic_parameters.maximum_array_size < 0
+                || tsh_ic_parameters.maximum_array_size > wasm_limit) {
+            tsh_ic_parameters.maximum_array_size = wasm_limit;
+        }
+    }
+#endif
     tsh_ic_parameters.new_solution_callback = [&algorithm_formatter](
             const rectangleguillotine::Output& ps_output)
     {
@@ -409,6 +418,17 @@ void optimize_tree_search_hypergraph(
     tsh_parameters.timer.add_end_boolean(&algorithm_formatter.end_boolean());
     tsh_parameters.linear_programming_solver_name = parameters.linear_programming_solver_name;
     tsh_parameters.start_at_knapsack_goal = parameters.tree_search_hypergraph_start_at_knapsack_goal;
+#ifdef __EMSCRIPTEN__
+    if (parameters.optimization_mode != OptimizationMode::Exact) {
+        const Counter wasm_limit = 1 << 19;
+        tsh_parameters.maximum_number_of_states = wasm_limit;
+        if (parameters.tree_search_hypergraph_maximum_number_of_states >= 0
+                && parameters.tree_search_hypergraph_maximum_number_of_states < wasm_limit) {
+            tsh_parameters.maximum_number_of_states
+                = parameters.tree_search_hypergraph_maximum_number_of_states;
+        }
+    }
+#endif
     if (parameters.optimization_mode != OptimizationMode::Anytime
             && parameters.optimization_mode != OptimizationMode::Exact
             && parameters.not_anytime_tree_search_hypergraph_number_of_operations_per_item >= 0) {
