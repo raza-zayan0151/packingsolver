@@ -365,9 +365,10 @@ void optimize_tree_search_hypergraph_infinite_copies(
     }
 #ifdef __EMSCRIPTEN__
     if (parameters.optimization_mode != OptimizationMode::Exact) {
-        const Counter wasm_limit = 1 << 19;
-        if (tsh_ic_parameters.maximum_array_size < 0
-                || tsh_ic_parameters.maximum_array_size > wasm_limit) {
+        const Counter wasm_limit = parameters.wasm_infinite_copies_array_limit;
+        if (wasm_limit >= 0
+                && (tsh_ic_parameters.maximum_array_size < 0
+                || tsh_ic_parameters.maximum_array_size > wasm_limit)) {
             tsh_ic_parameters.maximum_array_size = wasm_limit;
         }
     }
@@ -419,8 +420,9 @@ void optimize_tree_search_hypergraph(
     tsh_parameters.linear_programming_solver_name = parameters.linear_programming_solver_name;
     tsh_parameters.start_at_knapsack_goal = parameters.tree_search_hypergraph_start_at_knapsack_goal;
 #ifdef __EMSCRIPTEN__
-    if (parameters.optimization_mode != OptimizationMode::Exact) {
-        const Counter wasm_limit = 1 << 19;
+    if (parameters.optimization_mode != OptimizationMode::Exact
+            && parameters.wasm_hypergraph_state_limit >= 0) {
+        const Counter wasm_limit = parameters.wasm_hypergraph_state_limit;
         tsh_parameters.maximum_number_of_states = wasm_limit;
         if (parameters.tree_search_hypergraph_maximum_number_of_states >= 0
                 && parameters.tree_search_hypergraph_maximum_number_of_states < wasm_limit) {
@@ -627,6 +629,10 @@ void optimize_sequential_value_correction(
         &tree_search_hypergraph_infinite_copies_maximum_array_size](const Instance& kp_instance)
         {
             OptimizeParameters kp_parameters;
+            kp_parameters.wasm_hypergraph_state_limit
+                = parameters.wasm_hypergraph_state_limit;
+            kp_parameters.wasm_infinite_copies_array_limit
+                = parameters.wasm_infinite_copies_array_limit;
             kp_parameters.verbosity_level = 0;
             kp_parameters.timer = parameters.timer;
             kp_parameters.timer.add_end_boolean(&algorithm_formatter.end_boolean());
@@ -719,6 +725,10 @@ void optimize_dichotomic_search(
             = [&algorithm_formatter, &parameters, &queue_size](const Instance& bpp_instance)
             {
                 OptimizeParameters bpp_parameters;
+                bpp_parameters.wasm_hypergraph_state_limit
+                    = parameters.wasm_hypergraph_state_limit;
+                bpp_parameters.wasm_infinite_copies_array_limit
+                    = parameters.wasm_infinite_copies_array_limit;
                 bpp_parameters.verbosity_level = 0;
                 bpp_parameters.timer = parameters.timer;
                 bpp_parameters.timer.add_end_boolean(&algorithm_formatter.end_boolean());
@@ -789,6 +799,10 @@ void optimize_column_generation(
                         + ".json");
             }
             OptimizeParameters kp_parameters;
+            kp_parameters.wasm_hypergraph_state_limit
+                = parameters.wasm_hypergraph_state_limit;
+            kp_parameters.wasm_infinite_copies_array_limit
+                = parameters.wasm_infinite_copies_array_limit;
             kp_parameters.verbosity_level = 0;
             kp_parameters.timer = parameters.timer;
             kp_parameters.timer.add_end_boolean(&algorithm_formatter.end_boolean());

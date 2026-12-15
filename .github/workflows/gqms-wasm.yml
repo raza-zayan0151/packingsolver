@@ -7,6 +7,7 @@ on:
       - gqms-engine-v1
       - gqms-engine-v2-debug
       - gqms-engine-v3
+      - gqms-engine-v3.1
     paths:
       - "wasm/**"
       - "src/**"

@@ -119,6 +119,27 @@ if constexpr (std::is_same_v<
         OptimizeParameters,
         packingsolver::rectangleguillotine::OptimizeParameters>) {
 
+    const auto read_wasm_limit = [&json](const char* key, auto& target) {
+        if (!json.contains(key))
+            return;
+        if (!json[key].is_number_integer())
+            throw std::invalid_argument(
+                std::string("Invalid integer for ") + key);
+        const auto value = json[key].get<long long>();
+        if (value != -1 && (value < 65536 || value > 4194304))
+            throw std::invalid_argument(
+                std::string("Invalid WASM limit: ") + key);
+        target = value;
+    };
+
+    read_wasm_limit(
+        "wasm_hypergraph_state_limit",
+        parameters.wasm_hypergraph_state_limit);
+
+    read_wasm_limit(
+        "wasm_infinite_copies_array_limit",
+        parameters.wasm_infinite_copies_array_limit);
+
     if (json.contains("algorithm_profile")) {
         const auto profile =
             json["algorithm_profile"].get<std::string>();

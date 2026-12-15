@@ -297,6 +297,9 @@ struct OptimizeParameters: packingsolver::Parameters<Instance, Solution, Output>
      */
     Counter tree_search_hypergraph_maximum_number_of_states = 1 << 22;
 
+    Counter wasm_hypergraph_state_limit = 1 << 19;
+    Counter wasm_infinite_copies_array_limit = 1 << 19;
+
     /**
      * Start the thresholds of the 'tree_search_hypergraph' algorithm at the
      * knapsack goal of the instance (see
