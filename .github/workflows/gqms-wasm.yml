@@ -52,10 +52,6 @@ jobs:
             --target PackingSolver_wasm \
             --parallel 4
 
-      - name: Run official tests
-        run: |
-          node --test wasm/tests/*.test.js wasm/tests/*.test.mjs
-
       - name: Prepare GQMS engine
         run: |
           mkdir -p gqms-engine
@@ -76,3 +72,8 @@ jobs:
           path: gqms-engine/
           retention-days: 30
           if-no-files-found: error
+
+      - name: Run official tests
+        timeout-minutes: 5
+        run: |
+          node --test wasm/tests/*.test.js wasm/tests/*.test.mjs
